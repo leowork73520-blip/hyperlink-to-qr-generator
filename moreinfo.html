@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="More Info — Hyper Link QR Code & Video Generator. Supported platforms, features, security & privacy." />
+  <meta name="author" content="Hyper" />
+  <title>More Info — Hyper Link</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ========== PAGE LOADER ========== -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-logo">HYPER LINK</div>
+  <div class="loader-ring"></div>
+  <div class="loader-dots">
+    <span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- BG Layers -->
+<div class="mesh-bg"></div>
+<canvas id="particles-canvas"></canvas>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    <div class="nav-logo-text">HYPER LINK<span>QR &amp; Video Generator</span></div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#qr-section">QR Generator</a></li>
+    <li><a href="index.html#video-dl-section">Video Download</a></li>
+    <li><a href="moreinfo.html" class="active">More Info</a></li>
+    <li><a href="index.html#qr-section" class="nav-cta">Try Now</a></li>
+  </ul>
+
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html" onclick="closeMobileNav()">🏠 Home</a>
+  <a href="index.html#qr-section" onclick="closeMobileNav()">⚡ QR Generator</a>
+  <a href="index.html#video-dl-section" onclick="closeMobileNav()">⬇️ Video Download</a>
+  <a href="moreinfo.html">ℹ️ More Info</a>
+</nav>
+
+<!-- ========== MAIN ========== -->
+<main class="page-wrapper">
+
+  <!-- ====== HERO ====== -->
+  <section class="moreinfo-hero">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+
+    <div class="floating-icons">
+      <span class="fi" style="color:#00d4ff">ℹ️</span>
+      <span class="fi" style="color:#b400ff">🛡️</span>
+      <span class="fi" style="color:#ff0099">⚡</span>
+      <span class="fi" style="color:#00fff7">📱</span>
+      <span class="fi" style="color:#00d4ff">🌐</span>
+      <span class="fi" style="color:#b400ff">🔒</span>
+      <span class="fi" style="color:#ff0099">💡</span>
+    </div>
+
+    <div class="container">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Platform Information
+      </div>
+      <h1 class="hero-title">
+        <span class="line1">Everything You</span>
+        <span class="line2">Need to Know</span>
+        <span class="line3">About Hyper Link</span>
+      </h1>
+      <p class="hero-sub">
+        Comprehensive details about our features, supported platforms,
+        security practices, and how Hyper Link works under the hood.
+      </p>
+      <div class="hero-actions">
+        <a href="index.html#qr-section" class="btn btn-primary btn-lg btn-shimmer">⚡ Try It Now</a>
+        <a href="#platforms" class="btn btn-secondary btn-lg">🌐 Supported Platforms</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="neon-divider"></div>
+
+  <!-- ====== ABOUT SECTION ====== -->
+  <section style="padding: 60px 2rem;">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">📖 About</span>
+        <h2 class="section-title">What is <span class="highlight">Hyper Link?</span></h2>
+        <p class="section-sub">
+          Hyper Link is a next-generation, all-in-one web platform that lets you convert any URL
+          into a QR code and download videos from popular platforms — entirely in your browser.
+        </p>
+      </div>
+
+      <div class="info-grid">
+        <div class="glass-card info-card reveal reveal-delay-1">
+          <span class="info-card-icon">⚡</span>
+          <h3>Instant QR Generation</h3>
+          <p>
+            Our QR engine processes your URL client-side using the industry-standard
+            QRCode.js library, meaning:
+          </p>
+          <ul>
+            <li>Zero latency — generated in milliseconds</li>
+            <li>No data sent to servers</li>
+            <li>Works fully offline after page load</li>
+            <li>High error correction for reliable scanning</li>
+            <li>PNG download at full resolution</li>
+          </ul>
+        </div>
+
+        <div class="glass-card info-card reveal reveal-delay-2">
+          <span class="info-card-icon">🎬</span>
+          <h3>Smart Media Detection</h3>
+          <p>
+            Hyper Link automatically identifies what type of link you've pasted:
+          </p>
+          <ul>
+            <li>YouTube URLs → embedded player</li>
+            <li>Direct video files → HTML5 player</li>
+            <li>Image URLs → full preview</li>
+            <li>Social media links → platform info</li>
+            <li>Generic URLs → link card preview</li>
+          </ul>
+        </div>
+
+        <div class="glass-card info-card reveal reveal-delay-3">
+          <span class="info-card-icon">⬇</span>
+          <h3>HD Video Download</h3>
+          <p>
+            Select your desired quality before downloading:
+          </p>
+          <ul>
+            <li>360p — compact, fast transfer</li>
+            <li>480p — standard definition</li>
+            <li>720p — high definition (recommended)</li>
+            <li>1080p — full HD, best quality</li>
+            <li>Real-time progress bar animation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="neon-divider"></div>
+
+  <!-- ====== SUPPORTED PLATFORMS ====== -->
+  <section id="platforms" style="padding: 60px 2rem;">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">🌐 Platforms</span>
+        <h2 class="section-title">Supported <span class="highlight">Platforms</span></h2>
+        <p class="section-sub">Hyper Link works seamlessly with all major social media and content platforms.</p>
+      </div>
+
+      <div class="platform-grid reveal">
+
+        <div class="glass-card platform-card">
+          <span class="platform-icon">▶️</span>
+          <div class="platform-name">YouTube</div>
+          <div class="platform-desc">Videos &amp; Shorts</div>
+        </div>
+
+        <div class="glass-card platform-card">
+          <span class="platform-icon">📸</span>
+          <div class="platform-name">Instagram</div>
+          <div class="platform-desc">Reels, Posts, Stories</div>
+        </div>
+
+        <div class="glass-card platform-card">
+          <span class="platform-icon">👍</span>
+          <div class="platform-name">Facebook</div>
+          <div class="platform-desc">Videos &amp; Reels</div>
+        </div>
+
+        <div class="glass-card platform-card">
+          <span class="platform-icon">🎵</span>
+          <div class="platform-name">TikTok</div>
+          <div class="platform-desc">Short Videos</div>
+        </div>
+
+        <div class="glass-card platform-card">
+          <span class="platform-icon">🐦</span>
+          <div class="platform-name">Twitter / X</div>
+          <div class="platform-desc">Videos &amp; GIFs</div>
+        </div>
+
+        <div class="glass-card platform-card">
+          <span class="platform-icon">💼</span>
+          <div class="platform-name">LinkedIn</div>
+          <div class="platform-desc">Profile &amp; Posts</div>
+        </div>
+
+        <div class="glass-card platform-card">
+          <span class="platform-icon">📌</span>
+          <div class="platform-name">Pinterest</div>
+          <div class="platform-desc">Pins &amp; Images</div>
+        </div>
+
+        <div class="glass-card platform-card">
+          <span class="platform-icon">🔗</span>
+          <div class="platform-name">Direct Links</div>
+          <div class="platform-desc">Any URL / CDN</div>
+        </div>
+
+        <div class="glass-card platform-card">
+          <span class="platform-icon">🌐</span>
+          <div class="platform-name">Websites</div>
+          <div class="platform-desc">Any web page</div>
+        </div>
+
+        <div class="glass-card platform-card">
+          <span class="platform-icon">🖼️</span>
+          <div class="platform-name">Image URLs</div>
+          <div class="platform-desc">JPG, PNG, WebP, GIF</div>
+        </div>
+
+        <div class="glass-card platform-card">
+          <span class="platform-icon">🎞️</span>
+          <div class="platform-name">Video Files</div>
+          <div class="platform-desc">MP4, WebM, MOV</div>
+        </div>
+
+        <div class="glass-card platform-card">
+          <span class="platform-icon">📧</span>
+          <div class="platform-name">Any Link</div>
+          <div class="platform-desc">Email, App, Custom</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="neon-divider"></div>
+
+  <!-- ====== SECURITY & PRIVACY ====== -->
+  <section style="padding: 60px 2rem;">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">🔒 Security</span>
+        <h2 class="section-title">Privacy &amp; <span class="highlight">Security</span></h2>
+        <p class="section-sub">Your data stays yours. We take privacy seriously.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="glass-card info-card reveal reveal-delay-1">
+          <span class="info-card-icon">🔒</span>
+          <h3>Zero Data Storage</h3>
+          <p>
+            All QR code generation happens locally in your browser using JavaScript.
+            Your URLs are never transmitted to our servers — ever. We store absolutely
+            nothing about the links you paste.
+          </p>
+        </div>
+
+        <div class="glass-card info-card reveal reveal-delay-2">
+          <span class="info-card-icon">🛡️</span>
+          <h3>HTTPS Encrypted</h3>
+          <p>
+            All connections to Hyper Link are protected with TLS/HTTPS encryption.
+            Data in transit is always encrypted, ensuring your activity remains private
+            from third parties and network observers.
+          </p>
+        </div>
+
+        <div class="glass-card info-card reveal reveal-delay-3">
+          <span class="info-card-icon">👁️</span>
+          <h3>No Tracking</h3>
+          <p>
+            We do not use invasive analytics, fingerprinting, or third-party trackers.
+            No cookies are used to identify or track individual users across sessions.
+          </p>
+        </div>
+
+        <div class="glass-card info-card reveal reveal-delay-4">
+          <span class="info-card-icon">📜</span>
+          <h3>Responsible Use</h3>
+          <p>
+            Please ensure you have the right to download or share any content you process
+            with Hyper Link. Respect copyright laws and platform terms of service when
+            downloading media from third-party platforms.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="neon-divider"></div>
+
+  <!-- ====== HOW IT WORKS ====== -->
+  <section style="padding: 60px 2rem;">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">💡 How It Works</span>
+        <h2 class="section-title">Fast QR <span class="highlight">Generation Explained</span></h2>
+      </div>
+
+      <div class="info-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+        <div class="glass-card info-card reveal reveal-delay-1" style="text-align:center;">
+          <div style="font-size:2.5rem;margin-bottom:1rem;">①</div>
+          <h3>Paste URL</h3>
+          <p>Copy any link from your browser, social media app, or any source and paste it into the input field.</p>
+        </div>
+        <div class="glass-card info-card reveal reveal-delay-2" style="text-align:center;">
+          <div style="font-size:2.5rem;margin-bottom:1rem;">②</div>
+          <h3>Click Generate</h3>
+          <p>Hit the Generate button. QRCode.js runs entirely in your browser and renders the QR matrix instantly.</p>
+        </div>
+        <div class="glass-card info-card reveal reveal-delay-3" style="text-align:center;">
+          <div style="font-size:2.5rem;margin-bottom:1rem;">③</div>
+          <h3>Preview QR</h3>
+          <p>The QR code appears with a high-contrast preview. Scan it with any camera app to verify it works.</p>
+        </div>
+        <div class="glass-card info-card reveal reveal-delay-4" style="text-align:center;">
+          <div style="font-size:2.5rem;margin-bottom:1rem;">④</div>
+          <h3>Download PNG</h3>
+          <p>Click Download — the QR code is exported as a crisp PNG file and saved directly to your device.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="neon-divider"></div>
+
+  <!-- ====== HD DOWNLOAD INFO ====== -->
+  <section style="padding: 60px 2rem;">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">📺 HD Download</span>
+        <h2 class="section-title">HD Download <span class="highlight">Support</span></h2>
+        <p class="section-sub">Choose the perfect quality for every use case.</p>
+      </div>
+
+      <div class="info-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <div class="glass-card info-card reveal reveal-delay-1">
+          <span class="info-card-icon">📱</span>
+          <h3>360p — Mobile</h3>
+          <p>Ideal for older devices or limited storage. Fast to download and plays on any device.</p>
+        </div>
+        <div class="glass-card info-card reveal reveal-delay-2">
+          <span class="info-card-icon">💻</span>
+          <h3>480p — Standard</h3>
+          <p>Good balance of quality and file size. Perfect for casual viewing on tablets and laptops.</p>
+        </div>
+        <div class="glass-card info-card reveal reveal-delay-3">
+          <span class="info-card-icon">🖥️</span>
+          <h3>720p — HD</h3>
+          <p>High definition clarity. The most popular choice — crisp video without huge file sizes.</p>
+        </div>
+        <div class="glass-card info-card reveal reveal-delay-4">
+          <span class="info-card-icon">🎬</span>
+          <h3>1080p — Full HD</h3>
+          <p>Maximum quality for large screens, presentations, or archiving video content.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== DEV BANNER ====== -->
+  <div class="dev-banner">
+    <div style="margin-bottom:1rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;">
+      Built with ❤️ by
+    </div>
+    <span class="dev-by" data-text="Developed by Hyper" id="devByText"></span><span class="typing-cursor"></span>
+    <div style="margin-top:1rem;color:var(--text-muted);font-size:0.85rem;font-family:'Rajdhani',sans-serif;">
+      Futuristic tools for the modern web
+    </div>
+  </div>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-logo">⚡ HYPER LINK</div>
+  <p class="footer-copy">© 2026 Hyper Link to QR Code &amp; Videos Generate — All Rights Reserved</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="moreinfo.html">More Info</a>
+    <a href="index.html#qr-section">QR Generator</a>
+    <a href="index.html#video-dl-section">Video Download</a>
+  </div>
+</footer>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="script.js"></script>
+<script>
+  // Typing animation for "Developed by Hyper"
+  const devText = "Developed by Hyper";
+  const el = document.getElementById('devByText');
+  let i = 0;
+  function typeChar() {
+    if (i <= devText.length) {
+      el.textContent = devText.slice(0, i);
+      el.setAttribute('data-text', devText.slice(0, i));
+      i++;
+      setTimeout(typeChar, 90);
+    } else {
+      setTimeout(() => {
+        i = 0;
+        el.textContent = '';
+        setTimeout(typeChar, 600);
+      }, 3000);
+    }
+  }
+  setTimeout(typeChar, 1000);
+</script>
+</body>
+</html>

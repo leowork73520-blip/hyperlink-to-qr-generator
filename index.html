@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hyper Link — Instantly convert any URL into a QR code & download videos from YouTube, Instagram, TikTok and more." />
+  <meta name="keywords" content="QR Code Generator, Video Downloader, Link to QR, YouTube Download, Instagram Download" />
+  <meta name="author" content="Hyper" />
+  <meta property="og:title" content="Hyper Link — QR Code & Video Generator" />
+  <meta property="og:description" content="Convert any link to QR code instantly. Download videos in HD." />
+  <meta name="theme-color" content="#00d4ff" />
+  <title>Hyper Link — QR Code & Videos Generate</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<!-- ========== PAGE LOADER ========== -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-logo">HYPER LINK</div>
+  <div class="loader-ring"></div>
+  <div class="loader-dots">
+    <span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- ========== BG LAYERS ========== -->
+<div class="mesh-bg"></div>
+<canvas id="particles-canvas"></canvas>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    <div class="nav-logo-text">HYPER LINK<span>QR & Video Generator</span></div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#qr-section" class="active">QR Generator</a></li>
+    <li><a href="#media-section">Media Preview</a></li>
+    <li><a href="#video-dl-section">Video Download</a></li>
+    <li><a href="#features-section">Features</a></li>
+    <li><a href="moreinfo.html" class="nav-cta">More Info</a></li>
+  </ul>
+
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#qr-section" onclick="closeMobileNav()">⚡ QR Generator</a>
+  <a href="#media-section" onclick="closeMobileNav()">🎬 Media Preview</a>
+  <a href="#video-dl-section" onclick="closeMobileNav()">⬇️ Video Download</a>
+  <a href="#features-section" onclick="closeMobileNav()">✨ Features</a>
+  <a href="moreinfo.html">ℹ️ More Info</a>
+</nav>
+
+<!-- ========== MAIN PAGE WRAPPER ========== -->
+<main class="page-wrapper">
+
+  <!-- ====== HERO SECTION ====== -->
+  <section class="hero" id="home">
+    <!-- Orbs -->
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+
+    <!-- Floating Icons -->
+    <div class="floating-icons">
+      <span class="fi" style="color:#00d4ff">📡</span>
+      <span class="fi" style="color:#b400ff">🔗</span>
+      <span class="fi" style="color:#ff0099">🎬</span>
+      <span class="fi" style="color:#00fff7">📷</span>
+      <span class="fi" style="color:#00d4ff">⚡</span>
+      <span class="fi" style="color:#b400ff">🌐</span>
+      <span class="fi" style="color:#ff0099">📲</span>
+    </div>
+
+    <div class="container">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Instant QR Generation &nbsp;·&nbsp; HD Video Download
+      </div>
+
+      <h1 class="hero-title">
+        <span class="line1">Hyper Link to</span>
+        <span class="line2">QR Code &amp; Videos</span>
+        <span class="line3">Generate</span>
+      </h1>
+
+      <p class="hero-sub">
+        Paste any URL — social media, website, image, or video —
+        and instantly generate a QR code or download in full HD.
+        Futuristic tools, zero friction.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#qr-section" class="btn btn-primary btn-lg btn-shimmer">
+          ⚡ Generate QR Code
+        </a>
+        <a href="#video-dl-section" class="btn btn-secondary btn-lg">
+          ⬇ Download Video
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <div class="scroll-mouse"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ====== QR GENERATOR SECTION ====== -->
+  <section class="qr-section" id="qr-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">⚡ QR Generator</span>
+        <h2 class="section-title">Paste Link → <span class="highlight">Instant QR</span></h2>
+        <p class="section-sub">Works with any URL — YouTube, Instagram, TikTok, websites, images &amp; more.</p>
+      </div>
+
+      <div class="glass-card qr-card reveal reveal-delay-1">
+        <!-- Input -->
+        <div class="input-group">
+          <label>Paste Your Link Below</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔗</span>
+            <input
+              type="url"
+              id="qrInput"
+              placeholder="https://youtube.com/watch?v=... or any link"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="qr-btn-row">
+          <button class="btn btn-primary btn-shimmer" onclick="generateQR()">
+            ⚡ Generate QR Code
+          </button>
+          <button class="btn btn-secondary" onclick="clearAll()">
+            🗑 Clear
+          </button>
+          <button class="btn btn-secondary" onclick="pasteFromClipboard()">
+            📋 Paste
+          </button>
+        </div>
+
+        <!-- QR Preview -->
+        <div class="qr-preview-area" id="qrPreviewArea">
+          <div class="qr-frame" id="qrFrame">
+            <div id="qrCode"></div>
+            <div class="qr-corner qr-corner-tl"></div>
+            <div class="qr-corner qr-corner-tr"></div>
+            <div class="qr-corner qr-corner-bl"></div>
+            <div class="qr-corner qr-corner-br"></div>
+          </div>
+
+          <div class="qr-meta">
+            <p>✅ QR Code Ready</p>
+            <span class="qr-link" id="qrLinkDisplay"></span>
+          </div>
+
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
+            <button class="btn btn-download btn-shimmer" onclick="downloadQR()">
+              ⬇ Download QR (PNG)
+            </button>
+            <button class="btn btn-secondary" onclick="previewMedia()">
+              👁 Preview Media
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="neon-divider"></div>
+
+  <!-- ====== MEDIA PREVIEW SECTION ====== -->
+  <section class="media-section" id="media-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">🎬 Media Preview</span>
+        <h2 class="section-title">Live <span class="highlight">Media Preview</span></h2>
+        <p class="section-sub">Video, image, or social link? We detect and preview it automatically.</p>
+      </div>
+
+      <div class="media-preview-container glass-card media-card reveal" id="mediaPreviewContainer">
+        <!-- Content injected by JS -->
+      </div>
+
+      <!-- Placeholder card when no media yet -->
+      <div class="glass-card media-card reveal reveal-delay-1" id="mediaPlaceholder" style="max-width:820px;margin:0 auto;text-align:center;padding:3rem;">
+        <div style="font-size:4rem;margin-bottom:1rem;opacity:0.25;">🎬</div>
+        <p style="color:var(--text-muted);font-size:0.95rem;">
+          Paste a link above and click <strong style="color:var(--neon-blue)">Preview Media</strong> to see a live preview here.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="neon-divider"></div>
+
+  <!-- ====== VIDEO DOWNLOAD SECTION ====== -->
+  <section class="video-dl-section" id="video-dl-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">⬇ Video Downloader</span>
+        <h2 class="section-title">Download Videos <span class="highlight">in HD</span></h2>
+        <p class="section-sub">Select your preferred quality and download any video — lightning fast.</p>
+      </div>
+
+      <div class="glass-card video-dl-card reveal reveal-delay-1">
+
+        <div class="notice-banner">
+          <span class="notice-icon">⚠️</span>
+          <span>
+            <strong>Note:</strong> Due to browser security restrictions, direct video downloading from third-party platforms (YouTube, Instagram, TikTok) requires a backend server or browser extension. This demo simulates the UI flow. For real downloads, deploy with a Node.js/Python backend using yt-dlp.
+          </span>
+        </div>
+
+        <!-- Link Input -->
+        <div class="input-group" style="margin-bottom:1.5rem;">
+          <label>Video URL</label>
+          <div class="input-wrap">
+            <span class="input-icon">🎬</span>
+            <input
+              type="url"
+              id="dlVideoInput"
+              placeholder="Paste YouTube, Instagram, TikTok, or direct video URL..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <!-- Quality Selection -->
+        <label style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--neon-cyan);display:block;margin-bottom:0.6rem;">
+          Select Quality
+        </label>
+        <div class="quality-grid">
+          <div class="quality-btn" onclick="selectQuality('360p', this)">
+            <span class="q-label">360p</span>
+            <span class="q-sub">SD Quality</span>
+          </div>
+          <div class="quality-btn" onclick="selectQuality('480p', this)">
+            <span class="q-label">480p</span>
+            <span class="q-sub">SD+ Quality</span>
+          </div>
+          <div class="quality-btn selected" onclick="selectQuality('720p', this)">
+            <span class="q-label">720p</span>
+            <span class="q-sub">HD Quality</span>
+            <span class="q-badge">Popular</span>
+          </div>
+          <div class="quality-btn" onclick="selectQuality('1080p', this)">
+            <span class="q-label">1080p</span>
+            <span class="q-sub">Full HD</span>
+            <span class="q-badge">Best</span>
+          </div>
+        </div>
+
+        <!-- Download Button -->
+        <button class="btn btn-alt btn-full btn-shimmer" style="margin-top:1rem;" onclick="startDownload()">
+          ⬇ Download Video
+        </button>
+
+        <!-- Progress -->
+        <div class="dl-progress-wrap" id="dlProgressWrap">
+          <div class="dl-progress-label">
+            <span id="dlStatusText">Preparing download...</span>
+            <span id="dlPercent">0%</span>
+          </div>
+          <div class="dl-progress-bar">
+            <div class="dl-progress-fill" id="dlProgressFill"></div>
+          </div>
+          <div class="dl-status" id="dlStatusDetail">Connecting to server...</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="neon-divider"></div>
+
+  <!-- ====== FEATURES SECTION ====== -->
+  <section id="features-section" style="padding-top:60px;">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">✨ Features</span>
+        <h2 class="section-title">Why <span class="highlight">Hyper Link?</span></h2>
+        <p class="section-sub">Everything you need in one futuristic platform.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="glass-card feature-card reveal reveal-delay-1">
+          <div class="feature-icon-wrap fi-blue">⚡</div>
+          <h3>Instant QR Generation</h3>
+          <p>Paste any URL and get a high-resolution QR code generated in milliseconds — no waiting, no friction.</p>
+        </div>
+        <div class="glass-card feature-card reveal reveal-delay-2">
+          <div class="feature-icon-wrap fi-purple">🎬</div>
+          <h3>Smart Media Preview</h3>
+          <p>Auto-detects video, image, or social links and renders an inline preview with a single click.</p>
+        </div>
+        <div class="glass-card feature-card reveal reveal-delay-3">
+          <div class="feature-icon-wrap fi-pink">⬇</div>
+          <h3>HD Video Download</h3>
+          <p>Choose from 360p to 1080p Full HD. Download videos from any platform with quality selection.</p>
+        </div>
+        <div class="glass-card feature-card reveal reveal-delay-4">
+          <div class="feature-icon-wrap fi-green">📲</div>
+          <h3>Mobile Friendly</h3>
+          <p>Fully responsive design that works flawlessly on all screen sizes — from phones to ultrawide monitors.</p>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="stats-bar reveal">
+        <div class="stat-item">
+          <span class="stat-number" data-target="50">0</span>
+          <span class="stat-label">K+ QR Codes</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="20">0</span>
+          <span class="stat-label">+ Platforms</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="99">0</span>
+          <span class="stat-label">% Uptime</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="10">0</span>
+          <span class="stat-label">K+ Users</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-logo">⚡ HYPER LINK</div>
+  <p class="footer-copy">© 2026 Hyper Link to QR Code &amp; Videos Generate — All Rights Reserved</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="moreinfo.html">More Info</a>
+    <a href="#qr-section">QR Generator</a>
+    <a href="#video-dl-section">Video Download</a>
+  </div>
+</footer>
+
+<!-- ========== TOAST CONTAINER ========== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ========== SCRIPTS ========== -->
+<script src="script.js"></script>
+</body>
+</html>
